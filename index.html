@@ -17,8 +17,8 @@
   <!-- Top Navigation Bar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" onclick="switchView('home')">
-        <div class="brand-logo">M1</div>
+      <div class="brand" onclick="handleBrandClick()">
+        <div id="secretBrandLogo" class="brand-logo">M1</div>
         <div class="brand-text">
           <h1>NEXTGEN M.1 <span class="badge-pro">SENIORS' EDITION</span></h1>
           <p>ติวสอบเข้า ม.1 โรงเรียนดัง • พี่ ม.6 จับมือสอนทีละสเต็ป</p>
@@ -29,14 +29,17 @@
         <button class="nav-tab active" data-view="home" onclick="switchView('home')">
           🏠 หน้าแรก
         </button>
-        <button class="nav-tab" data-view="databank" onclick="switchView('databank')">
-          🗂️ คลังข้อสอบเก่า & วิธีสอน <span id="navBankCount" class="school-badge" style="padding:0.05rem 0.45rem; font-size:0.72rem;">5,000</span>
+        <button class="nav-tab" data-view="rooms" onclick="switchView('rooms')">
+          🏫 ห้องติวร่วม
         </button>
         <button class="nav-tab" data-view="mistakes" onclick="switchView('mistakes')">
-          🔧 คลังซ่อมจุดอ่อน <span id="navMistakeCount" class="nav-count" style="display:none;">0</span>
+          🔧 บันทึกข้อผิด 7 วัน <span id="navMistakeCount" class="nav-count" style="display:none;">0</span>
+        </button>
+        <button class="nav-tab" data-view="databank" onclick="switchView('databank')">
+          🗂️ คลัง 5,000 ข้อ <span id="navBankCount" class="school-badge" style="padding:0.05rem 0.45rem; font-size:0.72rem;">5,000</span>
         </button>
         <button class="nav-tab" data-view="cheatsheet" onclick="switchView('cheatsheet')">
-          ⚡ สูตรลับ 5 วิชา
+          ⚡ สูตรลับ
         </button>
         <button id="navAdminTab" class="nav-tab" data-view="admin" onclick="switchView('admin')" style="display:none; color:var(--accent-emerald);">
           📊 มอนิเตอร์ (ADMIN)
@@ -44,7 +47,7 @@
       </nav>
 
       <div class="topbar-stats">
-        <button id="userAccountChip" class="user-chip" onclick="openAuthModal()" title="คลิกเพื่อสลับ ID USER หรือเข้าโหมด ADMIN">
+        <button id="userAccountChip" class="user-chip" onclick="openAuthModal()" title="คลิกเพื่อสลับรหัสผู้เรียน">
           👤 <span id="activeUserLabel">เลือก ID ผู้เรียน</span>
         </button>
         <div class="stat-pill streak" title="สถิติตอบถูกต่อเนื่อง">
@@ -85,13 +88,13 @@
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="startMixedArena()">
-              🚀 สุ่มติวเข้มรวม 5 วิชา (15 ข้อ)
+              🚀 สุ่มติวเฉพาะตัว 5 วิชา (ไม่ซ้ำเพื่อน!)
             </button>
             <button class="btn btn-secondary" onclick="startMockExam()">
               ⏳ จำลองสอบจริง 20 ข้อ • 25 นาที
             </button>
-            <button class="btn btn-amber" onclick="switchView('databank')">
-              🗂️ เปิดคลังข้อสอบเก่า & วิธีสอน
+            <button class="btn btn-amber" onclick="switchView('rooms')">
+              🏫 เข้าห้องติวร่วม (ทำชุดเดียวกัน)
             </button>
           </div>
         </div>
@@ -194,6 +197,10 @@
 
         <!-- Question Card -->
         <div class="question-card">
+          <div id="strictModeBanner" class="strict-mode-banner" style="display:none;">
+            🔒 โหมดสอบซ่อมรับคะแนนจริง: ระบบสลับตำแหน่งตัวเลือกใหม่ทั้งหมด และปิดการใช้คำใบ้/เฉลย ต้องคิดและแก้โจทย์ด้วยตัวเองให้ถูกจึงจะได้ +25 XP!
+          </div>
+
           <div class="q-header-row">
             <span id="qTopicTag" class="q-topic-tag">หัวข้อข้อสอบ</span>
             <span id="qStars" class="q-stars">★★★★☆</span>
@@ -206,11 +213,11 @@
 
           <div class="q-action-bar">
             <div class="q-help-btns">
-              <button class="btn btn-amber" onclick="toggleHint()">
-                💡 ขอคำใบ้ก่อน <span class="kbd-hint">H</span>
+              <button id="btnHint" class="btn btn-amber" onclick="toggleHint()" title="หากกดใช้คำใบ้ รอบนี้จะไม่ได้คะแนนและต้องกลับมาสอบซ่อมภายหลัง">
+                💡 ขอคำใบ้ (0 XP • ต้องซ่อมใหม่) <span class="kbd-hint">H</span>
               </button>
-              <button id="btnTeachMe" class="btn btn-secondary" onclick="activateGuidedTutor()">
-                🆘 ทำไม่ได้! สอนทีละสเต็ปหน่อย <span class="kbd-hint">T</span>
+              <button id="btnTeachMe" class="btn btn-secondary" onclick="activateGuidedTutor()" title="เปิดให้พี่ติวสอนละเอียด รอบนี้จะไม่ได้คะแนนและบันทึกไว้ให้กลับมาซ่อม 7 วัน">
+                🆘 ทำไม่ได้! สอนทีละสเต็ป (0 XP) <span class="kbd-hint">T</span>
               </button>
             </div>
 
@@ -307,18 +314,84 @@
       </div>
     </section>
 
-    <!-- ==================== 3. MISTAKE NOTEBOOK VIEW ==================== -->
+    <!-- ==================== 3. 7-DAY MISTAKE EVIDENCE & MASTERY RETRY VIEW ==================== -->
     <section id="view-mistakes" class="view-section">
       <div class="section-header">
         <div>
-          <h2>🔧 คลังซ่อมจุดอ่อน (Mistake & Guided Notebook)</h2>
-          <p>รวมโจทย์ที่เคยตอบผิดหรือกดให้พี่ติวช่วยสอน — ฝึกซ้ำจนทำถูกเองเพื่อเคลียร์ออกจากคลัง!</p>
+          <h2>🔧 บันทึกหลักฐานข้อที่ทำผิด / ใช้ตัวช่วย (เก็บ Record ครบ 7 วัน)</h2>
+          <p>ข้อที่ตอบผิดหรือกดใช้คำใบ้/ดูเฉลย จะยังไม่ได้รับคะแนน จนกว่าน้องจะกลับมา <b>สอบซ่อมด้วยตัวเองโดยไม่ใช้ตัวช่วย</b> (ระบบสลับช้อยส์ใหม่ทุกครั้ง)</p>
         </div>
         <button id="btnRepairAll" class="btn btn-primary" onclick="startMistakeRepair()">
-          🔥 เข้าโหมดซ่อมทุกข้อรวดเดียว
+          🔥 เข้าสอบซ่อมข้อที่ค้างทั้งหมด (ไร้ตัวช่วย)
         </button>
       </div>
       <div id="mistakesContainer" class="mistake-list"></div>
+    </section>
+
+    <!-- ==================== 3B. SHARED TUTORING ROOMS VIEW ==================== -->
+    <section id="view-rooms" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>🏫 ห้องติวร่วม & หัวข้อติวพิเศษ (ทำข้อสอบชุดเดียวกันทั้งห้อง)</h2>
+          <p>ปกติระบบจะสุ่มข้อสอบและสลับช้อยส์ไม่ให้ซ้ำกับเพื่อนใน LV เดียวกันเพื่อป้องกันการลอก — แต่หากเรียนพร้อมครูติวหรือกลุ่มติว สามารถใช้ <b>รหัสห้องติว</b> เพื่อเปิดข้อสอบชุดเดียวกันเป๊ะได้!</p>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Join Room by Code & Active LAN Rooms -->
+        <div class="admin-panel">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.75rem;">🔑 กรอกรหัสห้องติวเพื่อเริ่มทำข้อสอบชุดเดียวกัน</h3>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <input id="joinRoomCodeInput" class="form-input" style="max-width:300px; font-family:'JetBrains Mono',monospace;" placeholder="วางรหัสห้องติว เช่น TIW-MATH-0-15-A1" />
+            <button class="btn btn-primary" onclick="joinRoomByCode()">🚀 เข้าทำข้อสอบห้องติวนี้</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.6rem;">
+            💡 ทุกคนที่กรอกรหัสห้องติวเดียวกัน (ไม่ว่าจะเปิดผ่าน Online GitHub Pages หรือวงแลน) จะได้โจทย์และลำดับตัวเลือก ก-ง เหมือนกันทุกข้อ 100%
+          </p>
+
+          <h4 style="font-size:0.95rem; font-weight:800; margin:1.35rem 0 0.65rem;">📡 ห้องติวที่เปิดอยู่ในระบบตอนนี้</h4>
+          <div id="activeRoomsList" class="room-grid"></div>
+        </div>
+
+        <!-- Create New Topic / Tutoring Room -->
+        <div class="admin-panel">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.75rem;">➕ เปิดหัวข้อติว / สร้างรหัสห้องติวใหม่</h3>
+          <div class="form-group">
+            <label>ตั้งชื่อห้องติว หรือชื่อรอบติว</label>
+            <input id="roomTitleInput" class="form-input" placeholder="เช่น ติวเข้มเศษส่วนซ้อน เสาร์เช้า" />
+          </div>
+          <div class="form-group">
+            <label>เลือกวิชาที่ต้องการติวร่วมกัน</label>
+            <select id="roomSubjectSelect" class="form-input" onchange="populateRoomTopics()">
+              <option value="all">🌟 รวมครบทั้ง 5 วิชาหลัก</option>
+              <option value="math">📐 คณิตศาสตร์</option>
+              <option value="sci">🧪 วิทยาศาสตร์</option>
+              <option value="thai">✍️ ภาษาไทย</option>
+              <option value="eng">🌐 ภาษาอังกฤษ</option>
+              <option value="soc">🌏 สังคมศึกษาฯ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>เลือกหัวข้อติวเฉพาะเรื่อง (Topic)</label>
+            <select id="roomTopicSelect" class="form-input">
+              <option value="all">📚 สุ่มรวมทุกหัวข้อในวิชาที่เลือก</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>จำนวนข้อสอบในห้องติว</label>
+            <select id="roomCountSelect" class="form-input">
+              <option value="10">10 ข้อ</option>
+              <option value="15" selected>15 ข้อ</option>
+              <option value="20">20 ข้อ</option>
+              <option value="30">30 ข้อ</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="createSharedTutoringRoom()">
+            ✨ สร้างห้องติว & รับรหัสแชร์ให้เพื่อน/นักเรียน
+          </button>
+          <div id="createdRoomResult" style="display:none; margin-top:1rem; background:var(--bg-elevated); padding:1rem; border-radius:12px; border:1px solid var(--accent-secondary);"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== 4. CHEAT SHEETS VIEW ==================== -->
@@ -493,6 +566,7 @@
         <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
           <span id="adminSyncBadge" class="school-badge">🟢 เชื่อมต่อเรียลไทม์แล้ว</span>
           <button class="btn btn-secondary" onclick="refreshAdminData()">🔄 รีเฟรชทันที</button>
+          <button class="btn btn-danger-soft" onclick="logoutAdminMode()">🚪 ออกจากโหมด ADMIN</button>
         </div>
       </div>
 
@@ -563,35 +637,29 @@
     </section>
   </main>
 
-  <!-- User ID / Admin Login Modal -->
+  <!-- Student Login Modal ONLY (No Admin Selection Allowed for Students) -->
   <div id="authModal" class="modal-backdrop">
     <div class="auth-modal-box">
-      <div style="text-align:center;">
+      <div style="text-align:center; margin-bottom:1.2rem;">
         <div class="brand-logo" style="margin:0 auto 0.75rem;">M1</div>
-        <h3 style="font-size:1.25rem; font-weight:800;">เข้าสู่ระบบด้วย ID เพื่อเล่นต่อ / มอนิเตอร์</h3>
+        <h3 style="font-size:1.25rem; font-weight:800;">เข้าสู่ระบบผู้เรียน (ID USER)</h3>
         <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.25rem;">
-          เซฟคะแนน ข้อที่ทำค้าง และคลังจุดอ่อนไว้บนเซิร์ฟเวอร์ เปลี่ยนเครื่องก็เล่นต่อได้ทันที!
+          ระบบสุ่มข้อสอบเฉพาะตัวไม่ซ้ำกับเพื่อนใน LV เดียวกัน และบันทึกความคืบหน้าต่อเนื่องทุกอุปกรณ์
         </p>
       </div>
 
-      <div class="auth-tabs">
-        <button id="tabBtnStudent" class="auth-tab active" onclick="switchAuthTab('student')">🎓 สำหรับนักเรียน (ID USER)</button>
-        <button id="tabBtnAdmin" class="auth-tab" onclick="switchAuthTab('admin')">📊 ผู้ปกครอง / ครู (ID ADMIN)</button>
-      </div>
-
-      <!-- Student Login Form -->
       <div id="authStudentPane">
         <div class="form-group">
-          <label>รหัสผู้เรียน (ID USER สำหรับใช้เล่นต่อทุกเครื่อง)</label>
-          <input id="loginUserIdInput" class="form-input" placeholder="เช่น M1-001 หรือตั้งเอง เช่น PHUM-01" />
+          <label>รหัสผู้เรียน (ID USER สำหรับใช้เล่นต่อ)</label>
+          <input id="loginUserIdInput" class="form-input" placeholder="เช่น M1-001 หรือตั้งรหัสประจำตัว" />
         </div>
         <div class="form-group">
           <label>ชื่อเล่น (ใส่ครั้งแรกตอนสร้าง ID ใหม่)</label>
-          <input id="loginUserNameInput" class="form-input" placeholder="เช่น น้องภูมิ (ว่างไว้ได้ถ้ามี ID อยู่แล้ว)" />
+          <input id="loginUserNameInput" class="form-input" placeholder="เช่น น้องไบร์ท (ว่างไว้ได้ถ้ามี ID อยู่แล้ว)" />
         </div>
 
         <div id="existingUsersWrap" style="margin-bottom:1rem; display:none; text-align:left;">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">⚡ หรือคลิกเลือก ID เดิมที่มีในระบบเพื่อเล่นต่อทันที:</div>
+          <div style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">⚡ คลิกเลือก ID ผู้เรียนเดิมเพื่อเล่นต่อทันที:</div>
           <div id="existingUsersPills" class="saved-id-list"></div>
         </div>
 
@@ -600,21 +668,23 @@
         </button>
       </div>
 
-      <!-- Admin Login Form -->
-      <div id="authAdminPane" style="display:none;">
-        <div class="form-group">
-          <label>รหัสผู้ดูแลระบบ (ID ADMIN)</label>
-          <input id="loginAdminIdInput" class="form-input" value="ADMIN" placeholder="พิมพ์ ADMIN หรือ ADMIN-M1" />
-        </div>
-        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem; text-align:left;">
-          💡 ค่าเริ่มต้นคือ <code>ADMIN</code> หรือ <code>ADMIN-M1</code> ใช้สำหรับเฝ้าดูความคืบหน้าแบบสด ดูวิชาที่น้องอ่อน และดูประวัติการทำโจทย์จากคอมหรือมือถืออีกเครื่อง
-        </p>
-        <button class="btn btn-primary" style="width:100%; background:linear-gradient(135deg, #10b981, #059669);" onclick="submitAdminLogin()">
-          📊 เปิดหน้ามอนิเตอร์ความคืบหน้า
-        </button>
-      </div>
-
       <div id="authErrorMsg" style="color:var(--accent-danger); font-size:0.84rem; margin-top:0.75rem; text-align:center; display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Secret Admin Passcode Modal (Only triggered via ?admin=1 or 5-click secret gesture) -->
+  <div id="adminPinModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminPinModal()">
+    <div class="modal-box">
+      <h3 style="font-size:1.2rem; font-weight:800;">🔐 ยืนยันรหัสลับผู้ดูแลระบบ (ADMIN)</h3>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin:0.4rem 0 1rem;">
+        หน้าต่างนี้ซ่อนจากผู้เรียนทั่วไป กรุณากรอกรหัสผ่านลับผู้ปกครอง/ครูเพื่อเข้าโหมดมอนิเตอร์
+      </p>
+      <input id="adminSecretPinInput" type="password" class="form-input" placeholder="กรอกรหัสผ่านลับ ADMIN..." onkeydown="if(event.key==='Enter') submitSecretAdminPin()" />
+      <div id="adminPinError" style="color:var(--accent-danger); font-size:0.84rem; margin-top:0.6rem; display:none;"></div>
+      <div style="display:flex; gap:0.6rem; justify-content:center; margin-top:1rem;">
+        <button class="btn btn-primary" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="submitSecretAdminPin()">เข้าสู่ศูนย์มอนิเตอร์</button>
+        <button class="btn btn-secondary" onclick="closeAdminPinModal()">ยกเลิก</button>
+      </div>
     </div>
   </div>
 
