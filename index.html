@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXTGEN M.1 — แอปติวสอบเข้า ม.1 โรงเรียนดัง 5 วิชา (ฉบับพี่ ม.6 สอนละเอียด)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Studygram Aurora Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-logo">M1</div>
+        <div class="brand-text">
+          <h1>NEXTGEN M.1 <span class="badge-pro">SENIORS' EDITION</span></h1>
+          <p>ติวสอบเข้า ม.1 โรงเรียนดัง • พี่ ม.6 จับมือสอนทีละสเต็ป</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="เมนูหลัก">
+        <button class="nav-tab active" data-view="home" onclick="switchView('home')">
+          🏠 หน้าแรก
+        </button>
+        <button class="nav-tab" data-view="databank" onclick="switchView('databank')">
+          🗂️ คลังข้อสอบเก่า & วิธีสอน <span id="navBankCount" class="school-badge" style="padding:0.05rem 0.45rem; font-size:0.72rem;">5,000</span>
+        </button>
+        <button class="nav-tab" data-view="mistakes" onclick="switchView('mistakes')">
+          🔧 คลังซ่อมจุดอ่อน <span id="navMistakeCount" class="nav-count" style="display:none;">0</span>
+        </button>
+        <button class="nav-tab" data-view="cheatsheet" onclick="switchView('cheatsheet')">
+          ⚡ สูตรลับ 5 วิชา
+        </button>
+        <button id="navAdminTab" class="nav-tab" data-view="admin" onclick="switchView('admin')" style="display:none; color:var(--accent-emerald);">
+          📊 มอนิเตอร์ (ADMIN)
+        </button>
+      </nav>
+
+      <div class="topbar-stats">
+        <button id="userAccountChip" class="user-chip" onclick="openAuthModal()" title="คลิกเพื่อสลับ ID USER หรือเข้าโหมด ADMIN">
+          👤 <span id="activeUserLabel">เลือก ID ผู้เรียน</span>
+        </button>
+        <div class="stat-pill streak" title="สถิติตอบถูกต่อเนื่อง">
+          🔥 <span id="streakValue">1</span>
+        </div>
+        <div class="stat-pill xp" title="คะแนนประสบการณ์สะสม">
+          ⭐ <span id="xpValue">0 XP</span>
+        </div>
+        <button class="icon-btn" onclick="openLanModal()" title="แชร์ลิงก์เข้ามือถือ/iPad ในวงแลน">
+          📡
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" onclick="toggleTheme()" title="สลับโหมดมืด/สว่าง">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. HOME / BENTO DASHBOARD ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="bento-hero">
+        <div class="hero-card">
+          <div class="school-tags">
+            <span class="school-tag">🌹 สวนกุหลาบฯ</span>
+            <span class="school-tag">🌼 สตรีวิทยา</span>
+            <span class="school-tag">🪷 บดินทรเดชา</span>
+            <span class="school-tag">🏛️ สามเสนวิทยาลัย</span>
+            <span class="school-tag">🎓 สาธิตปทุมวัน</span>
+            <span class="school-tag">🔬 จุฬาภรณราชวิทยาลัย (จภ.)</span>
+          </div>
+          <h2 class="hero-title">
+            ตะลุยโจทย์คัดเข้า ม.1 ครบ 5 วิชา<br />
+            <span class="gradient-text">ทำข้อไหนไม่ได้ พี่ ม.6 จับมือสอนทีละขั้น!</span>
+          </h2>
+          <p class="hero-desc">
+            ออกแบบสไตล์ Studygram ทันสมัย ไม่เด็กน้อย รวมโจทย์แนว Gifted / EP / ห้องคิง พร้อมเรดาร์สแกนจุดหลอก คำใบ้ชวนคิด เฉลยละเอียดแบบเปิดดูทีละสเต็ป และทริคคิดลัด 30 วินาทีในห้องสอบจริง
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="startMixedArena()">
+              🚀 สุ่มติวเข้มรวม 5 วิชา (15 ข้อ)
+            </button>
+            <button class="btn btn-secondary" onclick="startMockExam()">
+              ⏳ จำลองสอบจริง 20 ข้อ • 25 นาที
+            </button>
+            <button class="btn btn-amber" onclick="switchView('databank')">
+              🗂️ เปิดคลังข้อสอบเก่า & วิธีสอน
+            </button>
+          </div>
+        </div>
+
+        <div class="side-bento">
+          <!-- Rank & Progress Box -->
+          <div class="bento-box">
+            <div>
+              <div class="rank-header">
+                <span id="rankBadge" class="rank-badge">RANK C • ROOKIE</span>
+                <span style="font-size:0.78rem; color:var(--text-secondary);">Level Progress</span>
+              </div>
+              <div id="rankTitle" class="rank-title">🌱 นักล่าสนามสอบ ม.1</div>
+              <div class="xp-bar-track">
+                <div id="xpBarFill" class="xp-bar-fill" style="width: 10%;"></div>
+              </div>
+            </div>
+            <div class="xp-meta">
+              <span id="xpProgressText">สะสมแล้ว 0/25 ข้อ</span>
+              <span id="xpNextText">อีก 100 XP อัปแรงก์</span>
+            </div>
+          </div>
+
+          <!-- Pomodoro Studygram Timer -->
+          <div class="bento-box">
+            <div class="pomo-label">🎧 Study Focus Timer (Pomodoro 25m = +50 XP)</div>
+            <div class="pomo-row" style="margin-top:0.4rem;">
+              <div id="pomoTimeDisplay" class="pomo-time">25:00</div>
+              <div class="pomo-controls">
+                <button id="pomoStartBtn" class="mini-btn" onclick="togglePomodoro()">▶ โฟกัส</button>
+                <button class="mini-btn" onclick="resetPomodoro()">↺ รีเซ็ต</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & 5 Subjects Grid -->
+      <div class="section-header">
+        <div>
+          <h2>📚 เลือกวิชาที่ต้องการปั้นคะแนน (ครบ 5 วิชาหลัก)</h2>
+          <p>กรองแนวข้อสอบตามกลุ่มโรงเรียนเป้าหมาย หรือลุยครบทุกสนามสอบ</p>
+        </div>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all" onclick="setSchoolFilter('all')">ทุกโรงเรียนดัง</button>
+          <button class="filter-pill" data-filter="suan-satit" onclick="setSchoolFilter('suan-satit')">สวนกุหลาบ / สาธิตฯ</button>
+          <button class="filter-pill" data-filter="satri-samsen" onclick="setSchoolFilter('satri-samsen')">สตรีวิทยา / สามเสน</button>
+          <button class="filter-pill" data-filter="pcshs-ipst" onclick="setSchoolFilter('pcshs-ipst')">จภ. / สสวท.</button>
+          <button class="filter-pill" data-filter="ep-bodin" onclick="setSchoolFilter('ep-bodin')">EP / บดินทรเดชา</button>
+        </div>
+      </div>
+
+      <div id="subjectsGrid" class="subjects-grid"></div>
+
+      <!-- Feature Highlights -->
+      <div class="section-header">
+        <div>
+          <h2>✨ ระบบติวอัจฉริยะ (ทำไมรุ่นพี่ ม.6 ถึงแนะนำโหมดนี้?)</h2>
+        </div>
+      </div>
+      <div class="modes-grid">
+        <div class="mode-card" onclick="startMixedArena()">
+          <div class="mode-emoji">🧩</div>
+          <div>
+            <h4>กด "ทำไม่ได้ สอนทีละสเต็ป" ได้ทันที</h4>
+            <p>ไม่ต้องเดามั่ว! ถ้างงตั้งแต่เริ่ม กดให้พี่ ม.6 พาแกะโจทย์ทีละก้าว ค่อยๆ คิดตามก่อนเห็นคำตอบจริง</p>
+          </div>
+        </div>
+        <div class="mode-card" onclick="switchView('mistakes')">
+          <div class="mode-emoji">🎯</div>
+          <div>
+            <h4>คลังซ่อมจุดอ่อนอัตโนมัติ (Mistake Notebook)</h4>
+            <p>ข้อไหนตอบผิดหรือกดให้ช่วยสอน ระบบเซฟเข้าคลังให้ทันที กดกลับมาซ่อมซ้ำจนกว่าจะแม่น 100%</p>
+          </div>
+        </div>
+        <div class="mode-card" onclick="switchView('cheatsheet')">
+          <div class="mode-emoji">⚡</div>
+          <div>
+            <h4>ทริคคิดลัด & สแกนกับดักข้อสอบ</h4>
+            <p>ทุกข้อบอกชัดเจนว่า "เด็ก 80% โดนหลอกตรงไหน" พร้อมวิธีตัดช้อยส์ไวใน 30 วินาที</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ & STEP-BY-STEP TUTOR ARENA ==================== -->
+    <section id="view-quiz" class="view-section">
+      <div id="quizWorkspace" class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-meta-left">
+            <button class="mini-btn" onclick="switchView('home')">← ออก</button>
+            <span id="qSubjectPill" class="subject-pill">คณิตศาสตร์</span>
+            <span id="qSchoolBadge" class="school-badge">แนวสวนกุหลาบ</span>
+            <span id="qSessionTitle" style="font-size:0.84rem; color:var(--text-secondary); font-weight:600;"></span>
+          </div>
+          <div id="quizTimer" class="quiz-timer">⏱️ เวลาทำ 00:00</div>
+        </div>
+
+        <div id="questionDots" class="question-dots"></div>
+
+        <!-- Question Card -->
+        <div class="question-card">
+          <div class="q-header-row">
+            <span id="qTopicTag" class="q-topic-tag">หัวข้อข้อสอบ</span>
+            <span id="qStars" class="q-stars">★★★★☆</span>
+          </div>
+
+          <div id="qStem" class="q-stem"></div>
+          <div id="qBox" class="q-code-box" style="display:none;"></div>
+
+          <div id="choicesList" class="choices-list"></div>
+
+          <div class="q-action-bar">
+            <div class="q-help-btns">
+              <button class="btn btn-amber" onclick="toggleHint()">
+                💡 ขอคำใบ้ก่อน <span class="kbd-hint">H</span>
+              </button>
+              <button id="btnTeachMe" class="btn btn-secondary" onclick="activateGuidedTutor()">
+                🆘 ทำไม่ได้! สอนทีละสเต็ปหน่อย <span class="kbd-hint">T</span>
+              </button>
+            </div>
+
+            <div style="display:flex; gap:0.5rem;">
+              <button id="btnPrevQ" class="btn btn-secondary" onclick="prevQuestion()">← ย้อนกลับ</button>
+              <button id="btnNextQ" class="btn btn-primary" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+            </div>
+          </div>
+
+          <div id="hintBanner" class="hint-banner"></div>
+        </div>
+
+        <!-- Detailed Step-by-Step Tutor Panel -->
+        <div id="tutorPanel" class="tutor-panel">
+          <div class="tutor-header">
+            <div class="tutor-persona">
+              <div class="tutor-avatar">🎓</div>
+              <div>
+                <h3 id="tutorHeadline">พี่ ม.6 พาแกะโจทย์แบบละเอียด</h3>
+                <p id="tutorSubline">เข้าใจที่มาจริง ไม่ต้องท่องจำมั่ว</p>
+              </div>
+            </div>
+            <span id="tutorResultChip" class="result-chip guided">โหมดสอนละเอียด</span>
+          </div>
+
+          <!-- Trap Radar & Core Concept -->
+          <div class="tutor-meta-grid">
+            <div class="tutor-info-box trap">
+              <div class="box-label">🚨 เรดาร์จุดหลอก (ระวังโดนดัก!)</div>
+              <p id="tutorTrapText"></p>
+            </div>
+            <div class="tutor-info-box concept">
+              <div class="box-label">🧠 คอนเซปต์ & สูตรที่ใช้</div>
+              <p id="tutorConceptText"></p>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Interactive Walkthrough -->
+          <div class="steps-container">
+            <div class="steps-toolbar">
+              <h4>🪜 วิธีทำแบบจับมือสอนทีละสเต็ป (Step-by-Step)</h4>
+              <div style="display:flex; gap:0.45rem;">
+                <button id="btnUnlockNextStep" class="mini-btn" onclick="unlockNextStep()">
+                  🔓 เปิดขั้นถัดไป
+                </button>
+                <button id="btnUnlockAllSteps" class="mini-btn" onclick="unlockAllSteps()">
+                  ✨ เปิดครบทุกขั้น + ทริคลัด
+                </button>
+              </div>
+            </div>
+            <div id="tutorStepList" class="step-list"></div>
+          </div>
+
+          <!-- Senior Shortcut & Distractor Analysis -->
+          <div id="tutorExtraInsights" style="display:none;">
+            <div class="shortcut-box">
+              <h4>⚡ ทริคคิดลัด 30 วินาทีฉบับพี่ ม.6 (Pro Exam Hack)</h4>
+              <p id="tutorShortcutText"></p>
+            </div>
+            <div class="why-wrong-box">
+              <h4>🔍 วิเคราะห์ทำไมตัวเลือกอื่นถึงผิด (เช็กช้อยส์หลอก)</h4>
+              <p id="tutorWhyWrongText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session Summary Card -->
+      <div id="quizSummary" style="display:none;">
+        <div class="summary-card">
+          <div id="summaryRing" class="score-ring">
+            <div class="score-ring-inner">
+              <div id="summaryScoreBig" class="score-big">8/10</div>
+              <div id="summaryScorePct" class="score-sub">แม่นยำ 80%</div>
+            </div>
+          </div>
+          <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:0.4rem;">สรุปผลการซ้อมสนามสอบ!</h2>
+          <p id="summaryFeedback" style="color:var(--text-secondary); max-width:52ch; margin:0 auto;"></p>
+
+          <div id="summaryBreakdown" class="breakdown-bars"></div>
+
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+            <button class="btn btn-primary" onclick="switchView('mistakes')">
+              🔧 ไปคลังซ่อมข้อที่พลาด
+            </button>
+            <button class="btn btn-secondary" onclick="startMixedArena()">
+              🔄 ลุยชุดใหม่อีกรอบ
+            </button>
+            <button class="btn btn-secondary" onclick="switchView('home')">
+              🏠 กลับหน้าหลัก
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MISTAKE NOTEBOOK VIEW ==================== -->
+    <section id="view-mistakes" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>🔧 คลังซ่อมจุดอ่อน (Mistake & Guided Notebook)</h2>
+          <p>รวมโจทย์ที่เคยตอบผิดหรือกดให้พี่ติวช่วยสอน — ฝึกซ้ำจนทำถูกเองเพื่อเคลียร์ออกจากคลัง!</p>
+        </div>
+        <button id="btnRepairAll" class="btn btn-primary" onclick="startMistakeRepair()">
+          🔥 เข้าโหมดซ่อมทุกข้อรวดเดียว
+        </button>
+      </div>
+      <div id="mistakesContainer" class="mistake-list"></div>
+    </section>
+
+    <!-- ==================== 4. CHEAT SHEETS VIEW ==================== -->
+    <section id="view-cheatsheet" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>⚡ สรุปสูตรลับ & คีย์เวิร์ดกันตาย 5 วิชา (One-Page Studygram)</h2>
+          <p>สรุปสั้น กระชับ เฉพาะจุดที่โรงเรียนดังชอบเอามาออกข้อสอบซ้ำทุกปี</p>
+        </div>
+      </div>
+      <div id="cheatsheetGrid" class="cheatsheet-grid"></div>
+    </section>
+
+    <!-- ==================== 4B. PAST EXAM & TEACHING DATA BANK VIEW ==================== -->
+    <section id="view-databank" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>🗂️ คลัง DATA ข้อสอบเก่าย้อนหลัง & วิธีการสอนละเอียดทุกข้อ</h2>
+          <p>รวบรวมแนวข้อสอบเก่าหลากหลายปี พ.ศ. ครบ 5 วิชา พร้อมเก็บโครงสร้าง DATA วิธีสอนทีละสเต็ปเพื่อเรียกดูหรือจัดชุดสอบได้ทันที</p>
+        </div>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startFilteredDataBankQuiz()">
+            🎯 สุ่มทำข้อสอบจากตัวกรองนี้ (20 ข้อ)
+          </button>
+          <button class="btn btn-secondary" onclick="exportAllExamDataJson()">
+            ⬇️ ดาวน์โหลด DATA (.json)
+          </button>
+          <button class="btn btn-amber" onclick="toggleAddExamPanel()">
+            ➕ เพิ่มข้อสอบเก่า & วิธีสอน
+          </button>
+        </div>
+      </div>
+
+      <!-- Add / Import Exam + Teaching Data Panel (ADMIN) -->
+      <div id="addExamPanel" class="admin-panel" style="display:none; margin-bottom:1.25rem; border-color:var(--accent-amber);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:800;">➕ เพิ่มข้อสอบเก่าพร้อมบันทึก DATA วิธีการสอนลงฐานข้อมูล (`data/exam-bank.json`)</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">ต้องเข้าสู่ระบบในฐานะ <code>ADMIN</code> เพื่อบันทึกเพิ่มเข้าเซิร์ฟเวอร์ถาวร หรือนำเข้าไฟล์ JSON ชุดใหญ่</p>
+          </div>
+          <div>
+            <label class="mini-btn" style="cursor:pointer; display:inline-block;">
+              ⬆️ นำเข้าไฟล์ JSON ชุดข้อสอบ
+              <input type="file" accept=".json" style="display:none;" onchange="importExamJsonFile(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem; margin-bottom:0.75rem;">
+          <div class="form-group" style="margin:0;">
+            <label>วิชา</label>
+            <select id="newQSubject" class="form-input">
+              <option value="math">📐 คณิตศาสตร์</option>
+              <option value="sci">🧪 วิทยาศาสตร์</option>
+              <option value="thai">✍️ ภาษาไทย</option>
+              <option value="eng">🌐 ภาษาอังกฤษ</option>
+              <option value="soc">🌏 สังคมศึกษาฯ</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>ปี พ.ศ. / แหล่งข้อสอบเก่า</label>
+            <input id="newQYear" class="form-input" value="แนวข้อสอบเก่า 2568" placeholder="เช่น แนวข้อสอบเก่า 2568" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>แนวโรงเรียน / สนามสอบ</label>
+            <input id="newQSchool" class="form-input" value="แนวสวนกุหลาบ / สาธิตฯ" placeholder="เช่น แนวสวนกุหลาบ / จภ." />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>หัวข้อเรื่อง (Topic)</label>
+            <input id="newQTopic" class="form-input" placeholder="เช่น สมการกำลังหนึ่ง / ระบบนิเวศ" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>โจทย์คำถาม (Question Stem)</label>
+          <textarea id="newQStem" class="form-input" rows="2" placeholder="พิมพ์โจทย์ข้อสอบที่นี่..."></textarea>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.65rem; margin-bottom:0.85rem;">
+          <input id="newQChoice0" class="form-input" placeholder="ตัวเลือกที่ 1 (ก / A)" />
+          <input id="newQChoice1" class="form-input" placeholder="ตัวเลือกที่ 2 (ข / B)" />
+          <input id="newQChoice2" class="form-input" placeholder="ตัวเลือกที่ 3 (ค / C)" />
+          <input id="newQChoice3" class="form-input" placeholder="ตัวเลือกที่ 4 (ง / D)" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem; margin-bottom:0.85rem;">
+          <div class="form-group" style="margin:0;">
+            <label>ข้อที่ถูกต้อง</label>
+            <select id="newQAnswer" class="form-input">
+              <option value="0">ตัวเลือกที่ 1 (ก / A)</option>
+              <option value="1">ตัวเลือกที่ 2 (ข / B)</option>
+              <option value="2">ตัวเลือกที่ 3 (ค / C)</option>
+              <option value="3">ตัวเลือกที่ 4 (ง / D)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>💡 คำใบ้ (Hint DATA)</label>
+            <input id="newQHint" class="form-input" placeholder="คำใบ้ชวนคิดก่อนเฉลย..." />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>🚨 จุดหลอกที่ต้องระวัง (Trap DATA)</label>
+            <input id="newQTrap" class="form-input" placeholder="จุดที่เด็กมักโดนหลอก..." />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.75rem; margin-bottom:0.85rem;">
+          <div class="form-group" style="margin:0;">
+            <label>🧠 หลักการ / สูตรที่ใช้ (Concept DATA)</label>
+            <input id="newQConcept" class="form-input" placeholder="สูตรหรือหลักคิดสำคัญ..." />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>⚡ ทริคคิดลัดฉบับพี่ ม.6 (Shortcut DATA)</label>
+            <input id="newQShortcut" class="form-input" placeholder="วิธีคิดลัดตัดช้อยส์ไว..." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>🪜 วิธีทำทีละสเต็ป (พิมพ์บรรทัดละ 1 ขั้นตอน ระบบแปลงเป็น Steps DATA อัตโนมัติ)</label>
+          <textarea id="newQSteps" class="form-input" rows="3" placeholder="ขั้นที่ 1: แปลงหน่วย...\nขั้นที่ 2: แทนค่าในสมการ...\nขั้นที่ 3: สรุปคำตอบ..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:0.65rem; justify-content:flex-end;">
+          <button class="btn btn-secondary" onclick="toggleAddExamPanel()">ยกเลิก</button>
+          <button class="btn btn-primary" onclick="submitNewExamToBank()">💾 บันทึกข้อสอบ & วิธีสอนลงคลัง DATA</button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="databank-toolbar">
+        <div class="databank-filters-row">
+          <input id="dbSearchInput" class="form-input" placeholder="🔍 ค้นหารหัสข้อ, หัวข้อ, โจทย์, สูตรวิธีสอน (เช่น math-0007, รถไฟ, เงินเฟ้อ, If-Clause)..." oninput="resetDbPageAndRender()" />
+          <select id="dbSubjectFilter" class="form-input" onchange="resetDbPageAndRender()">
+            <option value="all">📚 ทุกวิชา (5 วิชา)</option>
+            <option value="math">📐 คณิตศาสตร์</option>
+            <option value="sci">🧪 วิทยาศาสตร์</option>
+            <option value="thai">✍️ ภาษาไทย</option>
+            <option value="eng">🌐 ภาษาอังกฤษ</option>
+            <option value="soc">🌏 สังคมศึกษาฯ</option>
+          </select>
+          <select id="dbYearFilter" class="form-input" onchange="resetDbPageAndRender()">
+            <option value="all">📅 ทุกปีข้อสอบเก่า</option>
+            <option value="2568">แนวข้อสอบเก่า 2568</option>
+            <option value="2567">แนวข้อสอบเก่า 2567</option>
+            <option value="2566">แนวข้อสอบเก่า 2566</option>
+            <option value="2565">แนวข้อสอบเก่า 2565</option>
+            <option value="2564">แนวข้อสอบเก่า 2564</option>
+          </select>
+          <select id="dbSolvedFilter" class="form-input" onchange="resetDbPageAndRender()">
+            <option value="all">✅ ทุกสถานะการทำ</option>
+            <option value="unsolved">🎯 เฉพาะข้อที่ยังไม่ผ่าน</option>
+            <option value="solved">🏆 เคลียร์ผ่านแล้ว</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; color:var(--text-secondary); flex-wrap:wrap; gap:0.5rem;">
+          <span id="dbResultSummary">พบข้อสอบในคลัง DATA ทั้งหมด 5,000 ข้อ (วิชาละ 1,000 ข้อ • มี DATA วิธีสอนครบ 100%)</span>
+          <span>ไฟล์จัดเก็บ: <code>data/exams-*.json</code> (รองรับทั้ง Online GitHub Pages & LAN)</span>
+        </div>
+      </div>
+
+      <div id="dataBankPaginationTop" style="margin-bottom:0.85rem;"></div>
+      <div id="dataBankList"></div>
+      <div id="dataBankPaginationBottom" style="margin-top:1rem;"></div>
+    </section>
+
+    <!-- ==================== 5. ADMIN LIVE MONITOR VIEW ==================== -->
+    <section id="view-admin" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2>📊 ศูนย์มอนิเตอร์ความคืบหน้าผู้เรียนแบบสด (Admin Live Monitor)</h2>
+          <p>อัปเดตสถานะอัตโนมัติทุก 4 วินาที — ดูได้ทันทีว่าใครกำลังทำข้อไหน วิชาใดอ่อน และติดปัญหาข้อไหน</p>
+        </div>
+        <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+          <span id="adminSyncBadge" class="school-badge">🟢 เชื่อมต่อเรียลไทม์แล้ว</span>
+          <button class="btn btn-secondary" onclick="refreshAdminData()">🔄 รีเฟรชทันที</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="admin-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">🟢 กำลังออนไลน์ตอนนี้</div>
+          <div id="kpiOnline" class="kpi-val" style="color:var(--accent-emerald);">0 คน</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">👥 ID USER ทั้งหมดในระบบ</div>
+          <div id="kpiTotalUsers" class="kpi-val">0 คน</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🎯 ความแม่นยำรวมทุกคน</div>
+          <div id="kpiAvgAcc" class="kpi-val" style="color:var(--accent-secondary);">0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🆘 กดขอให้พี่ติวสอนรวม</div>
+          <div id="kpiGuidedTotal" class="kpi-val" style="color:var(--accent-amber);">0 ครั้ง</div>
+        </div>
+      </div>
+
+      <!-- Create Student ID Bar -->
+      <div class="admin-panel" style="margin-bottom:1.25rem;">
+        <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:0.75rem;">➕ สร้าง ID USER เตรียมไว้ให้น้องๆ (เข้าเล่นต่อได้จากทุกอุปกรณ์ในวงแลน)</h3>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+          <input id="adminNewUserId" class="form-input" style="max-width:180px;" placeholder="เช่น M1-001" />
+          <input id="adminNewUserName" class="form-input" style="max-width:260px;" placeholder="ชื่อเล่น เช่น น้องภูมิ / น้องแพรว" />
+          <button class="btn btn-primary" onclick="adminCreateUser()">สร้าง ID USER</button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Left: Student List + Selected Student Deep Dive -->
+        <div style="display:grid; gap:1.25rem;">
+          <div class="admin-panel">
+            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.85rem;">👥 รายชื่อผู้เรียน & สถานะสด (คลิกชื่อเพื่อดูเจาะลึก 5 วิชา)</h3>
+            <div id="adminStudentsList"></div>
+          </div>
+
+          <div id="adminStudentDetailPanel" class="admin-panel" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+              <div>
+                <h3 id="detailStudentTitle" style="font-size:1.12rem; font-weight:800;">เจาะลึกรายบุคคล</h3>
+                <p id="detailStudentMeta" style="font-size:0.82rem; color:var(--text-secondary);"></p>
+              </div>
+              <button id="btnDeleteStudent" class="mini-btn" style="color:var(--accent-danger);">🗑️ ลบ ID นี้</button>
+            </div>
+
+            <h4 style="font-size:0.9rem; font-weight:800; margin-bottom:0.6rem;">📈 ความแม่นยำและความคืบหน้าแยก 5 วิชา</h4>
+            <div id="detailSubjectBars" style="display:grid; gap:0.6rem; margin-bottom:1.25rem;"></div>
+
+            <h4 style="font-size:0.9rem; font-weight:800; margin-bottom:0.6rem; color:var(--accent-danger);">🔧 ข้อที่น้องยังทำผิด / กดขอสอน (จุดที่ควรติวเสริม)</h4>
+            <div id="detailMistakesList" style="margin-bottom:1.25rem;"></div>
+
+            <h4 style="font-size:0.9rem; font-weight:800; margin-bottom:0.6rem;">🕒 ประวัติการทำข้อสอบล่าสุดของน้อง</h4>
+            <div id="detailRecentLogs"></div>
+          </div>
+        </div>
+
+        <!-- Right: Live Activity Feed across all devices -->
+        <div class="admin-panel">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.85rem;">⚡ ฟีดความเคลื่อนไหวสดทั้งวงแลน</h3>
+          <div id="adminLiveFeed"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- User ID / Admin Login Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="auth-modal-box">
+      <div style="text-align:center;">
+        <div class="brand-logo" style="margin:0 auto 0.75rem;">M1</div>
+        <h3 style="font-size:1.25rem; font-weight:800;">เข้าสู่ระบบด้วย ID เพื่อเล่นต่อ / มอนิเตอร์</h3>
+        <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.25rem;">
+          เซฟคะแนน ข้อที่ทำค้าง และคลังจุดอ่อนไว้บนเซิร์ฟเวอร์ เปลี่ยนเครื่องก็เล่นต่อได้ทันที!
+        </p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabBtnStudent" class="auth-tab active" onclick="switchAuthTab('student')">🎓 สำหรับนักเรียน (ID USER)</button>
+        <button id="tabBtnAdmin" class="auth-tab" onclick="switchAuthTab('admin')">📊 ผู้ปกครอง / ครู (ID ADMIN)</button>
+      </div>
+
+      <!-- Student Login Form -->
+      <div id="authStudentPane">
+        <div class="form-group">
+          <label>รหัสผู้เรียน (ID USER สำหรับใช้เล่นต่อทุกเครื่อง)</label>
+          <input id="loginUserIdInput" class="form-input" placeholder="เช่น M1-001 หรือตั้งเอง เช่น PHUM-01" />
+        </div>
+        <div class="form-group">
+          <label>ชื่อเล่น (ใส่ครั้งแรกตอนสร้าง ID ใหม่)</label>
+          <input id="loginUserNameInput" class="form-input" placeholder="เช่น น้องภูมิ (ว่างไว้ได้ถ้ามี ID อยู่แล้ว)" />
+        </div>
+
+        <div id="existingUsersWrap" style="margin-bottom:1rem; display:none; text-align:left;">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">⚡ หรือคลิกเลือก ID เดิมที่มีในระบบเพื่อเล่นต่อทันที:</div>
+          <div id="existingUsersPills" class="saved-id-list"></div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="submitStudentLogin()">
+          🚀 เข้าเรียน / เล่นต่อจากเดิม
+        </button>
+      </div>
+
+      <!-- Admin Login Form -->
+      <div id="authAdminPane" style="display:none;">
+        <div class="form-group">
+          <label>รหัสผู้ดูแลระบบ (ID ADMIN)</label>
+          <input id="loginAdminIdInput" class="form-input" value="ADMIN" placeholder="พิมพ์ ADMIN หรือ ADMIN-M1" />
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem; text-align:left;">
+          💡 ค่าเริ่มต้นคือ <code>ADMIN</code> หรือ <code>ADMIN-M1</code> ใช้สำหรับเฝ้าดูความคืบหน้าแบบสด ดูวิชาที่น้องอ่อน และดูประวัติการทำโจทย์จากคอมหรือมือถืออีกเครื่อง
+        </p>
+        <button class="btn btn-primary" style="width:100%; background:linear-gradient(135deg, #10b981, #059669);" onclick="submitAdminLogin()">
+          📊 เปิดหน้ามอนิเตอร์ความคืบหน้า
+        </button>
+      </div>
+
+      <div id="authErrorMsg" style="color:var(--accent-danger); font-size:0.84rem; margin-top:0.75rem; text-align:center; display:none;"></div>
+    </div>
+  </div>
+
+  <!-- LAN Share Modal -->
+  <div id="lanModal" class="modal-backdrop" onclick="if(event.target===this) closeLanModal()">
+    <div class="modal-box">
+      <h3 style="font-size:1.18rem; font-weight:800;">📡 เปิดใช้งานผ่านวงแลน (Wi-Fi / LAN)</h3>
+      <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.35rem;">
+        เชื่อมต่อมือถือ, iPad หรือคอมเครื่องอื่นเข้า Wi-Fi วงเดียวกัน แล้วเปิดลิงก์ด้านล่างได้เลย
+      </p>
+      <div id="lanQrWrap" style="margin-top:1rem; display:none;">
+        <img id="lanQrImg" alt="QR Code สำหรับสแกนเข้าเว็บในวงแลน" style="width:168px; height:168px; border-radius:14px; background:#fff; padding:8px;" onerror="this.parentElement.style.display='none'" />
+      </div>
+      <div id="lanUrlText" class="lan-url-pill">กำลังตรวจสอบ IP...</div>
+      <div style="display:flex; gap:0.6rem; justify-content:center; margin-top:0.75rem;">
+        <button class="btn btn-primary" onclick="copyLanUrl()">📋 คัดลอกลิงก์</button>
+        <button class="btn btn-secondary" onclick="closeLanModal()">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
